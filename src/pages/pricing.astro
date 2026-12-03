@@ -61,8 +61,8 @@ const considerations = [
 <Base title="Precios — Norman Griffin" description="Catálogo de servicios y precios de ilustración, modelado 3D y rigging VTuber.">
   <section class="section pricing-section" aria-labelledby="precios-title">
     <div class="section-heading">
-      <h2 id="precios-title" data-en="Pricing and Services" data-reveal>Precios y Servicios</h2>
-      <p data-en="Do you have an idea in mind? Here you will find my services, rates and options to develop illustration, design and digital creation projects." data-reveal style="--reveal-delay: 80ms">¿Tienes una idea en mente? Aquí encontrarás mis servicios, tarifas y opciones para desarrollar proyectos de ilustración, diseño y creación digital.</p>
+      <h2 id="precios-title" data-en="Pricing and Services">Precios y Servicios</h2>
+      <p data-en="Do you have an idea in mind? Here you will find my services, rates and options to develop illustration, design and digital creation projects.">¿Tienes una idea en mente? Aquí encontrarás mis servicios, tarifas y opciones para desarrollar proyectos de ilustración, diseño y creación digital.</p>
     </div>
 
     {services.map((service) => (
@@ -157,7 +157,7 @@ const considerations = [
   <script is:inline>
     (function () {
       var items = Array.prototype.slice.call(
-        document.querySelectorAll('.price-service > h3, .price-row, .price-considerations li')
+        document.querySelectorAll('.pricing-section .section-heading > h2, .pricing-section .section-heading > p, .price-service > h3, .price-row, .price-considerations li')
       );
       if (!items.length) return;
 
