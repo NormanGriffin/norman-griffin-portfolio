@@ -38,6 +38,16 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
   transition: opacity 420ms ease;
 }
 
+/* Precio y entrega entran desde la derecha; el título del servicio, desde la izquierda */
+.js .price-row .price-col,
+.js .price-row .time-col {
+  transform: translateX(0.75rem);
+  transition: transform 480ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.js .price-row.is-visible .price-col,
+.js .price-row.is-visible .time-col { transform: none; }
+.js .price-service h3[data-reveal]:not(.is-visible) { transform: translateX(-0.9rem); }
+
 .js .socials .social {
   opacity: 0;
   transform: translateY(0.5rem);
@@ -332,8 +342,8 @@ h3 { margin: 0 0 0.75rem; font-size: 1.15rem; }
 .price-table-wrap {
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 0.9rem 0 0.6rem;
-  margin: -0.9rem 0 -0.6rem;
+  padding-right: 1rem;
+  margin-right: -1rem;
 }
 .price-table { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: left; }
 .price-table th { padding: 0 0 0.4rem; border-bottom: 1px solid var(--line); color: var(--secondary); font-family: "Nunito", ui-sans-serif, system-ui, sans-serif; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
