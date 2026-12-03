@@ -60,14 +60,14 @@ const considerations = [
 
 <Base title="Precios — Norman Griffin" description="Catálogo de servicios y precios de ilustración, modelado 3D y rigging VTuber.">
   <section class="section pricing-section" aria-labelledby="precios-title">
-    <div class="section-heading" data-reveal>
-      <h2 id="precios-title" data-en="Pricing and Services">Precios y Servicios</h2>
-      <p data-en="Do you have an idea in mind? Here you will find my services, rates and options to develop illustration, design and digital creation projects.">¿Tienes una idea en mente? Aquí encontrarás mis servicios, tarifas y opciones para desarrollar proyectos de ilustración, diseño y creación digital.</p>
+    <div class="section-heading">
+      <h2 id="precios-title" data-en="Pricing and Services" data-reveal>Precios y Servicios</h2>
+      <p data-en="Do you have an idea in mind? Here you will find my services, rates and options to develop illustration, design and digital creation projects." data-reveal style="--reveal-delay: 80ms">¿Tienes una idea en mente? Aquí encontrarás mis servicios, tarifas y opciones para desarrollar proyectos de ilustración, diseño y creación digital.</p>
     </div>
 
-    {services.map((service, index) => (
-      <article class="price-service" data-reveal style={`--reveal-delay: ${Math.min(index, 4) * 60}ms`}>
-        <h3 data-en={service.titleEn}>{service.title}</h3>
+    {services.map((service) => (
+      <article class="price-service">
+        <h3 data-en={service.titleEn} data-reveal style="--reveal-delay: 160ms">{service.title}</h3>
         <div class="price-table-wrap">
           <table class="price-table">
             <thead>
@@ -78,10 +78,10 @@ const considerations = [
               </tr>
             </thead>
             <tbody>
-              {service.rows.map((row) => (
-                <tr>
+              {service.rows.map((row, rowIndex) => (
+                <tr class="price-row">
                   <td data-en={row.nameEn}>{row.name}</td>
-                  <td class="price-col">{row.price}</td>
+                  <td class="price-col"><span class="price-value">{row.price}</span></td>
                   <td class="time-col" data-en={row.timeEn}>{row.time}</td>
                 </tr>
               ))}
@@ -98,8 +98,8 @@ const considerations = [
       </article>
     ))}
 
-    <article class="price-service" data-reveal>
-      <h3 data-en="VTuber Model Add-ons">Adicionales para modelos VTuber</h3>
+    <article class="price-service">
+      <h3 data-en="VTuber Model Add-ons" data-reveal style="--reveal-delay: 160ms">Adicionales para modelos VTuber</h3>
       <div class="price-table-wrap">
         <table class="price-table">
           <thead>
@@ -111,9 +111,9 @@ const considerations = [
           </thead>
           <tbody>
             {addons.map((addon) => (
-              <tr>
+              <tr class="price-row">
                 <td data-en={addon.nameEn}>{addon.name}</td>
-                <td class="price-col" data-en={addon.priceEn}>{addon.price}</td>
+                <td class="price-col"><span class="price-value" data-en={addon.priceEn}>{addon.price}</span></td>
                 <td class="time-col" data-en={addon.timeEn}>{addon.time}</td>
               </tr>
             ))}
@@ -122,8 +122,8 @@ const considerations = [
       </div>
     </article>
 
-    <article class="price-service" data-reveal>
-      <h3 data-en="VTuber Emotes">Emotes VTuber</h3>
+    <article class="price-service">
+      <h3 data-en="VTuber Emotes" data-reveal style="--reveal-delay: 160ms">Emotes VTuber</h3>
       <div class="price-table-wrap">
         <table class="price-table">
           <thead>
@@ -134,9 +134,9 @@ const considerations = [
             </tr>
           </thead>
           <tbody>
-            <tr>
+            <tr class="price-row">
               <td data-en="Pack of 6 static emotes + 3 animated">Pack de 6 emotes estáticos + 3 animados</td>
-              <td class="price-col">$40 USD</td>
+              <td class="price-col"><span class="price-value">$40 USD</span></td>
               <td class="time-col" data-en="3–6 days">3–6 días</td>
             </tr>
           </tbody>
@@ -144,8 +144,8 @@ const considerations = [
       </div>
     </article>
 
-    <article class="price-service price-service-notes" data-reveal>
-      <h3 data-en="General considerations">Consideraciones generales</h3>
+    <article class="price-service price-service-notes">
+      <h3 data-en="General considerations" data-reveal style="--reveal-delay: 160ms">Consideraciones generales</h3>
       <ul class="price-considerations">
         {considerations.map((item) => (
           <li data-en={item.en}>{item.es}</li>
@@ -153,4 +153,70 @@ const considerations = [
       </ul>
     </article>
   </section>
+
+  <script is:inline>
+    (function () {
+      var rows = Array.prototype.slice.call(document.querySelectorAll('.price-row'));
+      if (!rows.length) return;
+
+      var queue = [];
+      var busy = false;
+      var ready = false;
+
+      function sortQueue() {
+        queue.sort(function (a, b) {
+          return a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+        });
+      }
+
+      function drain() {
+        if (!ready || busy || !queue.length) return;
+        var row = queue.shift();
+        busy = true;
+        row.classList.add('is-visible');
+        var price = row.querySelector('.price-value');
+
+        window.setTimeout(function () {
+          if (!price) return;
+          price.classList.add('is-hopping');
+          window.setTimeout(function () {
+            price.classList.remove('is-hopping');
+          }, 400);
+        }, 110);
+
+        window.setTimeout(function () {
+          busy = false;
+          drain();
+        }, 170);
+      }
+
+      function enqueue(row) {
+        if (row.dataset.priceQueued === '1') return;
+        row.dataset.priceQueued = '1';
+        queue.push(row);
+        sortQueue();
+        drain();
+      }
+
+      if (!('IntersectionObserver' in window)) {
+        rows.forEach(function (row) { row.classList.add('is-visible'); });
+        return;
+      }
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          window.setTimeout(function () { enqueue(entry.target); }, 160);
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.35, rootMargin: '0px 0px -20px 0px' });
+
+      rows.forEach(function (row) { observer.observe(row); });
+
+      window.setTimeout(function () {
+        ready = true;
+        drain();
+      }, 320);
+    })();
+  </script>
 </Base>

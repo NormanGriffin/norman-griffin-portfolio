@@ -31,6 +31,21 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
 .js [data-reveal="image"] { transform: translateY(1.35rem) scale(0.96); }
 .js [data-reveal].is-visible { opacity: 1; transform: none; }
 
+/* Filas de precios: aparecen en orden y el importe da un saltito */
+.js .price-row { opacity: 0; transform: translateY(0.55rem); }
+.js .price-row.is-visible {
+  opacity: 1;
+  transform: none;
+  transition: opacity 400ms cubic-bezier(0.22, 0.61, 0.36, 1), transform 400ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.js .price-value { display: inline-block; }
+.js .price-value.is-hopping { animation: price-hop 380ms cubic-bezier(0.4, 0, 0.6, 1); }
+@keyframes price-hop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-0.45rem) scale(1.06); }
+  70% { transform: translateY(0.08rem) scale(0.99); }
+}
+
 .js .socials .social {
   opacity: 0;
   transform: translateY(0.5rem);
