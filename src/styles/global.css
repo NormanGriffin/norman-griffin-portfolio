@@ -14,7 +14,7 @@
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scrollbar-gutter: stable; }
 body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.6; overflow-x: clip; }
 a { color: inherit; }
 img, svg { max-width: 100%; height: auto; }
@@ -72,9 +72,8 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
 html[lang="es"] .lang-es, html[lang="en"] .lang-en { opacity: 1; }
 .lang-switch .lang-sep { opacity: 0.35; }
 .lang-switch:hover .lang-es, .lang-switch:hover .lang-en { opacity: 1; }
-.site-nav a { color: var(--ink); text-decoration: none; opacity: 0.65; transition: opacity 160ms ease, transform 160ms ease; }
+.site-nav a { color: var(--ink); text-decoration: none; opacity: 0.65; transition: opacity 160ms ease; }
 .site-nav a:hover, .site-nav a.is-active { opacity: 1; }
-.site-nav a.is-active { transform: scale(1.08); }
 
 .hero {
   margin: 0;

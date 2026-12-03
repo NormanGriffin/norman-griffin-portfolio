@@ -31,25 +31,25 @@
       });
     }
 
-    function init() {
-      var saved = null;
-      try { saved = window.localStorage.getItem(KEY); } catch (e) {}
-      apply(saved === 'en' ? 'en' : 'es');
+    // El idioma ya viene fijado desde <head>, así que aquí solo hay que
+    // aplicar los textos a lo que ya está parseado (la cabecera), antes del
+    // primer pintado, para que la nav no cambie de ancho después.
+    apply(document.documentElement.lang === 'en' ? 'en' : 'es');
 
-      var btn = document.getElementById('lang-switch');
-      if (btn) {
-        btn.addEventListener('click', function () {
-          var next = document.documentElement.lang === 'en' ? 'es' : 'en';
-          try { window.localStorage.setItem(KEY, next); } catch (e) {}
-          apply(next);
-        });
-      }
+    var btn = document.getElementById('lang-switch');
+    if (btn) {
+      btn.addEventListener('click', function () {
+        var next = document.documentElement.lang === 'en' ? 'es' : 'en';
+        try { window.localStorage.setItem(KEY, next); } catch (e) {}
+        apply(next);
+      });
     }
 
+    // El resto del documento se traduce al terminar de parsearse.
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', init);
-    } else {
-      init();
+      document.addEventListener('DOMContentLoaded', function () {
+        apply(document.documentElement.lang === 'en' ? 'en' : 'es');
+      });
     }
   })();
 </script>

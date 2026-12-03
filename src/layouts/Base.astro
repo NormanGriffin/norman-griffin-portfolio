@@ -23,6 +23,15 @@ const isActive = (href: string) => currentPath === href;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>
+      (function () {
+        var saved = null;
+        try { saved = window.localStorage.getItem('lang'); } catch (e) {}
+        var lang = saved === 'en' ? 'en' : 'es';
+        document.documentElement.lang = lang;
+        document.documentElement.setAttribute('data-lang', lang);
+      })();
+    </script>
     <meta name="description" content={description} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
