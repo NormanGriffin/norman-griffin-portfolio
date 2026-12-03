@@ -12,7 +12,7 @@ const { works } = Astro.props;
   {works.map((work, index) => {
     const cover = work.media[0];
     return (
-      <button class="work-item" type="button" data-project={index} aria-label={`Abrir ${work.title}`}>
+      <button class="work-item" type="button" data-project={index} aria-label={`Abrir ${work.title}`} data-reveal="image" style={`--reveal-delay: ${(index % 3) * 90}ms`}>
         <span class="work-cover">
           {cover.type === 'video' ? (
             <video src={cover.src} muted playsinline preload="metadata" aria-hidden="true"></video>

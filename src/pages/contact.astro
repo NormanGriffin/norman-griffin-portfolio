@@ -5,19 +5,19 @@ import SocialLinks from '../components/SocialLinks.astro';
 
 <Base title="Contacto — Norman Griffin" description="Cómo contactar con Norman Griffin para encargos de ilustración, modelado 3D y VTuber.">
   <section class="section contact" aria-labelledby="contacto-title">
-    <h2 id="contacto-title" data-en="Do you have a project in mind?">¿Tienes un proyecto en mente?</h2>
-    <p data-en="Let's make it happen! Tell me your idea, your goals and what you have in mind. I'll be happy to help you turn your vision into something unique.">
+    <h2 id="contacto-title" data-en="Do you have a project in mind?" data-reveal>¿Tienes un proyecto en mente?</h2>
+    <p data-en="Let's make it happen! Tell me your idea, your goals and what you have in mind. I'll be happy to help you turn your vision into something unique." data-reveal style="--reveal-delay: 70ms">
       ¡Hagámoslo realidad! Cuéntame tu idea, tus objetivos y lo que tienes en mente. Estaré encantado de ayudarte a convertir tu visión en algo único.
     </p>
-    <p class="contact-direct" data-en="Prefer to contact me directly?">¿Prefieres contactarme directamente?</p>
-    <a class="button primary" href="mailto:norman.griffin.artist@gmail.com">norman.griffin.artist@gmail.com</a>
+    <p class="contact-direct" data-en="Prefer to contact me directly?" data-reveal style="--reveal-delay: 130ms">¿Prefieres contactarme directamente?</p>
+    <a class="button primary" href="mailto:norman.griffin.artist@gmail.com" data-reveal style="--reveal-delay: 180ms">norman.griffin.artist@gmail.com</a>
 
-    <div class="contact-socials-block">
+    <div class="contact-socials-block" data-reveal style="--reveal-delay: 230ms">
       <p class="contact-socials-title" data-en="You can also find me on">También puedes encontrarme en</p>
       <SocialLinks names={['X', 'Instagram', 'Discord']} />
     </div>
 
-    <form class="contact-form" action="mailto:norman.griffin.artist@gmail.com" method="post" enctype="text/plain">
+    <form class="contact-form" action="mailto:norman.griffin.artist@gmail.com" method="post" enctype="text/plain" data-reveal style="--reveal-delay: 280ms">
       <p class="form-title">
         <span class="form-dot" aria-hidden="true"></span>
         <span data-en="Contact form">Formulario de contacto</span>

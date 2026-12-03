@@ -60,13 +60,13 @@ const considerations = [
 
 <Base title="Precios — Norman Griffin" description="Catálogo de servicios y precios de ilustración, modelado 3D y rigging VTuber.">
   <section class="section pricing-section" aria-labelledby="precios-title">
-    <div class="section-heading">
+    <div class="section-heading" data-reveal>
       <h2 id="precios-title" data-en="Pricing and Services">Precios y Servicios</h2>
       <p data-en="Do you have an idea in mind? Here you will find my services, rates and options to develop illustration, design and digital creation projects.">¿Tienes una idea en mente? Aquí encontrarás mis servicios, tarifas y opciones para desarrollar proyectos de ilustración, diseño y creación digital.</p>
     </div>
 
-    {services.map((service) => (
-      <article class="price-service">
+    {services.map((service, index) => (
+      <article class="price-service" data-reveal style={`--reveal-delay: ${Math.min(index, 4) * 60}ms`}>
         <h3 data-en={service.titleEn}>{service.title}</h3>
         <div class="price-table-wrap">
           <table class="price-table">
@@ -98,7 +98,7 @@ const considerations = [
       </article>
     ))}
 
-    <article class="price-service">
+    <article class="price-service" data-reveal>
       <h3 data-en="VTuber Model Add-ons">Adicionales para modelos VTuber</h3>
       <div class="price-table-wrap">
         <table class="price-table">
@@ -122,7 +122,7 @@ const considerations = [
       </div>
     </article>
 
-    <article class="price-service">
+    <article class="price-service" data-reveal>
       <h3 data-en="VTuber Emotes">Emotes VTuber</h3>
       <div class="price-table-wrap">
         <table class="price-table">
@@ -144,7 +144,7 @@ const considerations = [
       </div>
     </article>
 
-    <article class="price-service price-service-notes">
+    <article class="price-service price-service-notes" data-reveal>
       <h3 data-en="General considerations">Consideraciones generales</h3>
       <ul class="price-considerations">
         {considerations.map((item) => (

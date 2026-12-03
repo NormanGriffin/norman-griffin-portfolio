@@ -21,6 +21,23 @@ img, svg { max-width: 100%; height: auto; }
 a, button, [role="button"] { touch-action: manipulation; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
 
+/* Aparición al cargar y al hacer scroll */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(1.15rem);
+  transition: opacity 620ms cubic-bezier(0.22, 0.61, 0.36, 1), transform 620ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js [data-reveal="image"] { transform: translateY(1.35rem) scale(0.96); }
+.js [data-reveal].is-visible { opacity: 1; transform: none; }
+
+.js .socials .social {
+  opacity: 0;
+  transform: translateY(0.5rem);
+  transition: opacity 240ms ease, transform 240ms ease;
+}
+.js .socials .social.is-visible { opacity: 1; transform: none; }
+
 .site-header {
   position: relative;
   display: grid;
@@ -360,6 +377,7 @@ h3 { margin: 0 0 0.75rem; font-size: 1.15rem; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
   .social svg { animation-duration: 600ms !important; }
+  [data-reveal], .socials .social { transition-delay: 0ms !important; }
 }
 
 

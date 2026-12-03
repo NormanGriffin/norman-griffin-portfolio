@@ -14,7 +14,7 @@ const selectedWorks = works;
   <section class="hero" id="inicio">
     <div class="hero-cover">
       <div class="hero-inner">
-        <div class="hero-copy">
+        <div class="hero-copy" data-reveal>
           <p class="eyebrow" data-en="Digital artist · 2D · 3D · Rigging">Artista digital · 2D · 3D · Rigging</p>
           <h1 data-en="Bringing characters to life.">Dando vida a personajes.</h1>
           <div class="hero-socials">
@@ -31,7 +31,7 @@ const selectedWorks = works;
             <a class="hero-button" href="#about" data-en="About me">Sobre mí</a>
           </div>
         </div>
-        <figure class="hero-art" role="img" aria-label="[PENDIENTE: imagen principal de la portada]">
+        <figure class="hero-art" role="img" aria-label="[PENDIENTE: imagen principal de la portada]" data-reveal="image" style="--reveal-delay: 120ms">
           <span>[PENDIENTE: imagen principal de la portada]</span>
         </figure>
       </div>
@@ -39,7 +39,7 @@ const selectedWorks = works;
   </section>
 
   <section class="section" id="gallery" aria-labelledby="selected-works-title">
-    <div class="section-heading">
+    <div class="section-heading" data-reveal>
       <h2 id="selected-works-title" data-en="A little of what I do">Un poco de lo que hago</h2>
       <p class="section-subtitle" data-en="Illustration · 3D modeling · Animation · VTuber">Ilustración · Modelado 3D · Animación · Vtuber</p>
     </div>
@@ -48,7 +48,7 @@ const selectedWorks = works;
 
   <section class="section about-section" id="about" aria-labelledby="about-title">
     <div class="about-teaser">
-      <div>
+      <div data-reveal>
         <h2 id="about-title" data-en="A little about me">Un poco sobre mí</h2>
         <p class="lead" data-en="Hi! I'm Norman Griffin. I'm passionate about creating characters and bringing new ideas to life. I enjoy working across different disciplines, combining art, design and technology.">
           ¡Hola! Soy Norman Griffin. Me apasiona crear personajes y dar vida a nuevas ideas. Disfruto trabajar en distintas disciplinas, combinando arte, diseño y tecnología.
@@ -63,7 +63,7 @@ const selectedWorks = works;
           <li data-en="Personal projects">Proyectos personales</li>
         </ul>
       </div>
-      <aside class="skills-panel" aria-labelledby="skills-title">
+      <aside class="skills-panel" aria-labelledby="skills-title" data-reveal style="--reveal-delay: 120ms">
         <p class="eyebrow" id="skills-title" data-en="Skills">Skills</p>
         <ul class="skills-grid">
           <li><img src="/skills/blender.svg" alt="" width="32" height="32" /><span>Blender</span></li>
@@ -82,7 +82,7 @@ const selectedWorks = works;
       </aside>
     </div>
 
-    <section class="experience" aria-labelledby="experience-title">
+    <section class="experience" aria-labelledby="experience-title" data-reveal>
       <h2 id="experience-title" data-en="My professional career">Mi trayectoria profesional</h2>
 
       <div class="experience-table">

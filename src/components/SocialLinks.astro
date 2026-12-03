@@ -75,6 +75,13 @@ const visibleLinks = links.filter(
           link.classList.remove('is-hopping');
         }
 
+        link.hopOnce = function () {
+          startHop();
+          window.setTimeout(function () {
+            if (!hovering) stopHop();
+          }, 650);
+        };
+
         link.addEventListener('mouseenter', function () {
           hovering = true;
           startHop();
@@ -87,6 +94,38 @@ const visibleLinks = links.filter(
         icon.addEventListener('animationiteration', function () {
           if (!hovering) stopHop();
         });
+      });
+
+      document.querySelectorAll('.socials').forEach(function (container) {
+        if (container.dataset.socialsReady === '1') return;
+        container.dataset.socialsReady = '1';
+
+        var links = Array.prototype.slice.call(container.querySelectorAll('.social'));
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function play() {
+          links.forEach(function (link, index) {
+            var delay = reduce ? 0 : index * 75;
+            window.setTimeout(function () {
+              link.classList.add('is-visible');
+              if (!reduce && typeof link.hopOnce === 'function') link.hopOnce();
+            }, delay);
+          });
+        }
+
+        if (!('IntersectionObserver' in window)) {
+          play();
+          return;
+        }
+
+        var observer = new IntersectionObserver(function (entries) {
+          var visible = entries.some(function (entry) { return entry.isIntersecting; });
+          if (!visible) return;
+          play();
+          observer.disconnect();
+        }, { threshold: 0.35 });
+
+        observer.observe(container);
       });
     }
 
