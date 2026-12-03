@@ -67,7 +67,7 @@ const considerations = [
 
     {services.map((service) => (
       <article class="price-service">
-        <h3 data-en={service.titleEn} data-reveal style="--reveal-delay: 160ms">{service.title}</h3>
+        <h3 data-en={service.titleEn}>{service.title}</h3>
         <div class="price-table-wrap">
           <table class="price-table">
             <thead>
@@ -99,7 +99,7 @@ const considerations = [
     ))}
 
     <article class="price-service">
-      <h3 data-en="VTuber Model Add-ons" data-reveal style="--reveal-delay: 160ms">Adicionales para modelos VTuber</h3>
+      <h3 data-en="VTuber Model Add-ons">Adicionales para modelos VTuber</h3>
       <div class="price-table-wrap">
         <table class="price-table">
           <thead>
@@ -123,7 +123,7 @@ const considerations = [
     </article>
 
     <article class="price-service">
-      <h3 data-en="VTuber Emotes" data-reveal style="--reveal-delay: 160ms">Emotes VTuber</h3>
+      <h3 data-en="VTuber Emotes">Emotes VTuber</h3>
       <div class="price-table-wrap">
         <table class="price-table">
           <thead>
@@ -145,7 +145,7 @@ const considerations = [
     </article>
 
     <article class="price-service price-service-notes">
-      <h3 data-en="General considerations" data-reveal style="--reveal-delay: 160ms">Consideraciones generales</h3>
+      <h3 data-en="General considerations">Consideraciones generales</h3>
       <ul class="price-considerations">
         {considerations.map((item) => (
           <li data-en={item.en}>{item.es}</li>
@@ -156,8 +156,10 @@ const considerations = [
 
   <script is:inline>
     (function () {
-      var rows = Array.prototype.slice.call(document.querySelectorAll('.price-row'));
-      if (!rows.length) return;
+      var items = Array.prototype.slice.call(
+        document.querySelectorAll('.price-service > h3, .price-row, .price-considerations li')
+      );
+      if (!items.length) return;
 
       var queue = [];
       var busy = false;
@@ -171,9 +173,9 @@ const considerations = [
 
       function drain() {
         if (!ready || busy || !queue.length) return;
-        var row = queue.shift();
+        var item = queue.shift();
         busy = true;
-        row.classList.add('is-visible');
+        item.classList.add('is-visible');
 
         window.setTimeout(function () {
           busy = false;
@@ -181,16 +183,16 @@ const considerations = [
         }, 170);
       }
 
-      function enqueue(row) {
-        if (row.dataset.priceQueued === '1') return;
-        row.dataset.priceQueued = '1';
-        queue.push(row);
+      function enqueue(item) {
+        if (item.dataset.priceQueued === '1') return;
+        item.dataset.priceQueued = '1';
+        queue.push(item);
         sortQueue();
         drain();
       }
 
       if (!('IntersectionObserver' in window)) {
-        rows.forEach(function (row) { row.classList.add('is-visible'); });
+        items.forEach(function (item) { item.classList.add('is-visible'); });
         return;
       }
 
@@ -202,7 +204,7 @@ const considerations = [
         });
       }, { threshold: 0.35, rootMargin: '0px 0px -20px 0px' });
 
-      rows.forEach(function (row) { observer.observe(row); });
+      items.forEach(function (item) { observer.observe(item); });
 
       window.setTimeout(function () {
         ready = true;
