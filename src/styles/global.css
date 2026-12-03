@@ -41,12 +41,12 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
 .js .price-value { display: inline-block; transform-origin: 50% 100%; }
 .js .price-value.is-dropping { animation: price-drop 680ms linear; }
 @keyframes price-drop {
-  0%   { opacity: 0; transform: translateY(-1.1rem) scale(0.82, 1.14) rotate(-9deg); }
-  30%  { opacity: 1; transform: translateY(0) scale(1.14, 0.82) rotate(-3deg); }
-  48%  { transform: translateY(-0.42rem) scale(0.92, 1.1) rotate(2deg); }
-  64%  { transform: translateY(0) scale(1.07, 0.94) rotate(-1.5deg); }
-  80%  { transform: translateY(-0.1rem) scale(0.98, 1.02) rotate(0.8deg); }
-  100% { transform: translateY(0) scale(1) rotate(0deg); }
+  0%   { opacity: 0; transform: translateY(-1.1rem) scale(0.82, 1.14); }
+  30%  { opacity: 1; transform: translateY(0) scale(1.14, 0.82); }
+  48%  { transform: translateY(-0.42rem) scale(0.92, 1.1); }
+  64%  { transform: translateY(0) scale(1.07, 0.94); }
+  80%  { transform: translateY(-0.1rem) scale(0.98, 1.02); }
+  100% { transform: translateY(0) scale(1); }
 }
 
 .js .socials .social {
