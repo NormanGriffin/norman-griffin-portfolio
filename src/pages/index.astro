@@ -5,6 +5,21 @@ import WorkGrid from '../components/WorkGrid.astro';
 import { works } from '../data/works';
 
 const selectedWorks = works;
+
+const skills = [
+  { name: 'Blender', icon: '/skills/blender.svg' },
+  { name: 'Unreal Engine', icon: '/skills/unreal.svg' },
+  { name: 'Unity', icon: '/skills/unity.svg' },
+  { name: 'Godot', icon: '/skills/godot.svg' },
+  { name: 'Clip Studio', icon: '/skills/clip-studio.png' },
+  { name: 'Krita', icon: '/skills/krita.svg' },
+  { name: 'Live2D', icon: '/skills/live2d.png' },
+  { name: 'ZBrush', icon: '/skills/zbrush.svg' },
+  { name: 'Substance Painter', icon: '/skills/substance.svg' },
+  { name: 'Affinity', icon: '/skills/affinity.svg' },
+  { name: 'VNyan', icon: '/skills/vnyan.png' },
+  { name: 'VSeeFace', icon: '/skills/vseeface.png' }
+];
 ---
 
 <Base
@@ -66,18 +81,12 @@ const selectedWorks = works;
       <aside class="skills-panel" aria-labelledby="skills-title" data-reveal style="--reveal-delay: 120ms">
         <p class="eyebrow" id="skills-title" data-en="Skills">Skills</p>
         <ul class="skills-grid">
-          <li><img src="/skills/blender.svg" alt="" width="32" height="32" /><span>Blender</span></li>
-          <li><img src="/skills/unreal.svg" alt="" width="32" height="32" /><span>Unreal Engine</span></li>
-          <li><img src="/skills/unity.svg" alt="" width="32" height="32" /><span>Unity</span></li>
-          <li><img src="/skills/godot.svg" alt="" width="32" height="32" /><span>Godot</span></li>
-          <li><img src="/skills/clip-studio.png" alt="" width="32" height="32" /><span>Clip Studio</span></li>
-          <li><img src="/skills/krita.svg" alt="" width="32" height="32" /><span>Krita</span></li>
-          <li><img src="/skills/live2d.png" alt="" width="32" height="32" /><span>Live2D</span></li>
-          <li><img src="/skills/zbrush.svg" alt="" width="32" height="32" /><span>ZBrush</span></li>
-          <li><img src="/skills/substance.svg" alt="" width="32" height="32" /><span>Substance Painter</span></li>
-          <li><img src="/skills/affinity.svg" alt="" width="32" height="32" /><span>Affinity</span></li>
-          <li><img src="/skills/vnyan.png" alt="" width="32" height="32" /><span>VNyan</span></li>
-          <li><img src="/skills/vseeface.png" alt="" width="32" height="32" /><span>VSeeFace</span></li>
+          {skills.map((skill, i) => (
+            <li style={`--skill-delay: ${i * 90}ms`}>
+              <img src={skill.icon} alt="" width="32" height="32" />
+              <span>{skill.name}</span>
+            </li>
+          ))}
         </ul>
       </aside>
     </div>
