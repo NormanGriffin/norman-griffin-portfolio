@@ -101,15 +101,13 @@ const visibleLinks = links.filter(
         container.dataset.socialsReady = '1';
 
         var links = Array.prototype.slice.call(container.querySelectorAll('.social'));
-        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
         function play() {
           links.forEach(function (link, index) {
-            var delay = reduce ? 0 : index * 75;
             window.setTimeout(function () {
               link.classList.add('is-visible');
-              if (!reduce && typeof link.hopOnce === 'function') link.hopOnce();
-            }, delay);
+              if (typeof link.hopOnce === 'function') link.hopOnce();
+            }, index * 75);
           });
         }
 

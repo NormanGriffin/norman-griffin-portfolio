@@ -375,9 +375,6 @@ h3 { margin: 0 0 0.75rem; font-size: 1.15rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
-  .social svg { animation-duration: 600ms !important; }
-  [data-reveal], .socials .social { transition-delay: 0ms !important; }
 }
 
 
