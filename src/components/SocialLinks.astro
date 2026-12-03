@@ -34,15 +34,16 @@ const links = [
 
 interface Props {
   names?: string[];
+  startDelay?: number;
 }
 
-const { names } = Astro.props;
+const { names, startDelay = 0 } = Astro.props;
 const visibleLinks = links.filter(
   (link) => !link.href.includes('PENDIENTE') && (!names || names.includes(link.name))
 );
 ---
 
-<div class="socials" aria-label="Redes sociales">
+<div class="socials" aria-label="Redes sociales" data-start-delay={startDelay}>
   {visibleLinks.map((link) => (
     <a class="social" href={link.href} aria-label={link.name} title={link.name}>
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -101,13 +102,14 @@ const visibleLinks = links.filter(
         container.dataset.socialsReady = '1';
 
         var links = Array.prototype.slice.call(container.querySelectorAll('.social'));
+        var startDelay = parseInt(container.getAttribute('data-start-delay') || '0', 10) || 0;
 
         function play() {
           links.forEach(function (link, index) {
             window.setTimeout(function () {
               link.classList.add('is-visible');
               if (typeof link.hopOnce === 'function') link.hopOnce();
-            }, index * 75);
+            }, startDelay + index * 75);
           });
         }
 
