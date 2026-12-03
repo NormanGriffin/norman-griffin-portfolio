@@ -357,3 +357,6 @@ h3 { margin: 0 0 0.75rem; font-size: 1.15rem; }
   .social svg { animation-duration: 600ms !important; }
 }
 
+
+.not-found { max-width: 34rem; margin: 0 auto; text-align: center; }
+.not-found .hero-actions { justify-content: center; }
