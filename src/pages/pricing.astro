@@ -178,11 +178,11 @@ const considerations = [
 
         window.setTimeout(function () {
           if (!price) return;
-          price.classList.add('is-hopping');
+          price.classList.add('is-dropping');
           window.setTimeout(function () {
-            price.classList.remove('is-hopping');
-          }, 400);
-        }, 110);
+            price.classList.remove('is-dropping');
+          }, 700);
+        }, 120);
 
         window.setTimeout(function () {
           busy = false;
