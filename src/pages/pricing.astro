@@ -1,0 +1,156 @@
+---
+import Base from '../layouts/Base.astro';
+
+const services = [
+  {
+    title: 'Ilustración y diseño 2D',
+    titleEn: '2D Illustration and Design',
+    rows: [
+      { name: 'Ilustración de torso', nameEn: 'Bust illustration', price: '$25 USD', time: '2–4 días', timeEn: '2–4 days' },
+      { name: 'Ilustración de cuerpo completo', nameEn: 'Full-body illustration', price: '$40 USD', time: '2–4 días', timeEn: '2–4 days' },
+      { name: 'Diseño de personajes', nameEn: 'Character design', price: '$50 USD', time: '5–10 días', timeEn: '5–10 days' }
+    ],
+    extra: {
+      title: 'Animación de ilustración en Live2D',
+      titleEn: 'Live2D illustration animation',
+      text: '$15 USD.',
+      textEn: '$15 USD.'
+    }
+  },
+  {
+    title: 'Modelado 3D VTuber',
+    titleEn: 'VTuber 3D Modeling',
+    rows: [
+      { name: 'Modelado 3D estándar', nameEn: 'Standard 3D model', price: '$100 USD', time: '4–8 días', timeEn: '4–8 days' },
+      { name: 'Modelado 3D Chibi', nameEn: 'Chibi 3D model', price: '$50 USD', time: '3–5 días', timeEn: '3–5 days' }
+    ]
+  },
+  {
+    title: 'Arte 2D para VTuber',
+    titleEn: '2D VTuber Art',
+    rows: [
+      { name: 'Modelo 2D para VTuber', nameEn: '2D VTuber model', price: '$60 USD', time: '7–10 días', timeEn: '7–10 days' },
+      { name: 'Modelo 2D Chibi para VTuber', nameEn: 'Chibi 2D VTuber model', price: '$30 USD', time: '4–6 días', timeEn: '4–6 days' }
+    ]
+  },
+  {
+    title: 'Rigging VTuber',
+    titleEn: 'VTuber Rigging',
+    rows: [
+      { name: 'Rigging 2D', nameEn: '2D rigging', price: '$50 USD', time: '5–7 días', timeEn: '5–7 days' },
+      { name: 'Rigging 3D', nameEn: '3D rigging', price: '$50 USD', time: '5–8 días', timeEn: '5–8 days' }
+    ]
+  }
+];
+
+const addons = [
+  { name: 'Expresión facial extra (2D y 3D)', nameEn: 'Extra facial expression (2D and 3D)', price: '$10 USD', time: '2–3 días', timeEn: '2–3 days' },
+  { name: 'Item sencillo extra 2D y 3D', nameEn: 'Extra simple item 2D and 3D', price: '$15 USD', time: '2–3 días', timeEn: '2–3 days' },
+  { name: 'Item complejo', nameEn: 'Complex item', price: 'Desde $30 USD', priceEn: 'From $30 USD', time: '2–3 días', timeEn: '2–3 days' }
+];
+
+const considerations = [
+  { es: 'Todos los precios están expresados en USD.', en: 'All prices are in USD.' },
+  { es: 'Los plazos son estimaciones de producción.', en: 'Delivery times are production estimates.' },
+  { es: 'Los servicios de modelado y rigging se contratan por separado.', en: 'Modeling and rigging services are hired separately.' },
+  { es: 'Los adicionales se cobran individualmente.', en: 'Add-ons are charged individually.' },
+  { es: 'Los trabajos complejos pueden requerir cotización personalizada.', en: 'Complex work may require a custom quote.' }
+];
+---
+
+<Base title="Precios" description="Catálogo de servicios y precios de ilustración, modelado 3D y rigging VTuber.">
+  <section class="section pricing-section" aria-labelledby="precios-title">
+    <div class="section-heading">
+      <h2 id="precios-title" data-en="Pricing and Services">Precios y Servicios</h2>
+      <p data-en="Do you have an idea in mind? Here you will find my services, rates and options to develop illustration, design and digital creation projects.">¿Tienes una idea en mente? Aquí encontrarás mis servicios, tarifas y opciones para desarrollar proyectos de ilustración, diseño y creación digital.</p>
+    </div>
+
+    {services.map((service) => (
+      <article class="price-service">
+        <h3 data-en={service.titleEn}>{service.title}</h3>
+        <div class="price-table-wrap">
+          <table class="price-table">
+            <thead>
+              <tr>
+                <th scope="col" data-en="Service">Servicio</th>
+                <th scope="col" class="price-col" data-en="Price">Precio</th>
+                <th scope="col" class="time-col" data-en="Delivery">Entrega</th>
+              </tr>
+            </thead>
+            <tbody>
+              {service.rows.map((row) => (
+                <tr>
+                  <td data-en={row.nameEn}>{row.name}</td>
+                  <td class="price-col">{row.price}</td>
+                  <td class="time-col" data-en={row.timeEn}>{row.time}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        {service.extra && (
+          <div class="price-extra">
+            <p class="price-extra-title" data-en={service.extra.titleEn}>{service.extra.title}</p>
+            <p data-en={service.extra.textEn}>{service.extra.text}</p>
+          </div>
+        )}
+      </article>
+    ))}
+
+    <article class="price-service">
+      <h3 data-en="VTuber Model Add-ons">Adicionales para modelos VTuber</h3>
+      <div class="price-table-wrap">
+        <table class="price-table">
+          <thead>
+            <tr>
+              <th scope="col" data-en="Add-on">Adicional</th>
+              <th scope="col" class="price-col" data-en="Price">Precio</th>
+              <th scope="col" class="time-col" data-en="Delivery">Entrega</th>
+            </tr>
+          </thead>
+          <tbody>
+            {addons.map((addon) => (
+              <tr>
+                <td data-en={addon.nameEn}>{addon.name}</td>
+                <td class="price-col" data-en={addon.priceEn}>{addon.price}</td>
+                <td class="time-col" data-en={addon.timeEn}>{addon.time}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="price-service">
+      <h3 data-en="VTuber Emotes">Emotes VTuber</h3>
+      <div class="price-table-wrap">
+        <table class="price-table">
+          <thead>
+            <tr>
+              <th scope="col" data-en="Service">Servicio</th>
+              <th scope="col" class="price-col" data-en="Price">Precio</th>
+              <th scope="col" class="time-col" data-en="Delivery">Entrega</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-en="Pack of 6 static emotes + 3 animated">Pack de 6 emotes estáticos + 3 animados</td>
+              <td class="price-col">$40 USD</td>
+              <td class="time-col" data-en="3–6 days">3–6 días</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="price-service price-service-notes">
+      <h3 data-en="General considerations">Consideraciones generales</h3>
+      <ul class="price-considerations">
+        {considerations.map((item) => (
+          <li data-en={item.en}>{item.es}</li>
+        ))}
+      </ul>
+    </article>
+  </section>
+</Base>

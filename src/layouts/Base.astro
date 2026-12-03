@@ -1,0 +1,66 @@
+---
+import '../styles/global.css';
+import LangSwitch from '../components/LangSwitch.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Artist Portfolio',
+  description = 'Portfolio, precios y contacto para trabajar con un artista freelance.'
+} = Astro.props;
+
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isActive = (href: string) => currentPath === href;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">
+        <img class="brand-avatar" src="/kuro-neko-cutout.png" alt="" width="32" height="32" />
+        <span>Norman Griffin</span>
+      </a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="/" class:list={{ 'is-active': isActive('/') }} aria-current={isActive('/') ? 'page' : undefined} data-en="Home">Inicio</a>
+        <a href="/pricing" class:list={{ 'is-active': isActive('/pricing') }} aria-current={isActive('/pricing') ? 'page' : undefined} data-en="Pricing">Precios</a>
+        <a href="/contact" class:list={{ 'is-active': isActive('/contact') }} aria-current={isActive('/contact') ? 'page' : undefined} data-en="Contact">Contacto</a>
+      </nav>
+      <LangSwitch />
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="footer-bottom">
+        <nav class="footer-nav" aria-label="Navegación del pie">
+          <a href="/" data-en="Home">Inicio</a>
+          <a href="/pricing" data-en="Pricing">Precios</a>
+          <a href="/contact" data-en="Contact">Contacto</a>
+        </nav>
+        <SocialLinks />
+        <p class="footer-contact">
+          <a href="mailto:norman.griffin.artist@gmail.com">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
+            </svg>
+            <span>norman.griffin.artist@gmail.com</span>
+          </a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

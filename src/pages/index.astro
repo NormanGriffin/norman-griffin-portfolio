@@ -1,0 +1,159 @@
+---
+import Base from '../layouts/Base.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import WorkGrid from '../components/WorkGrid.astro';
+import { works } from '../data/works';
+
+const selectedWorks = works;
+---
+
+<Base
+  title="Norman Griffin — Artista"
+  description="Artista y creador: ilustración, diseño, arte 3D y dirección de arte."
+>
+  <section class="hero" id="inicio">
+    <div class="hero-cover">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow" data-en="Digital artist · 2D · 3D · Rigging">Artista digital · 2D · 3D · Rigging</p>
+          <h1 data-en="Bringing characters to life.">Dando vida a personajes.</h1>
+          <div class="hero-socials">
+            <SocialLinks />
+          </div>
+          <p class="hero-about" data-en="I love creating characters and bringing new ideas to life. My work spans different disciplines, from illustration and design to 3D rigging and Technical Art.">
+            Amo crear personajes y dar vida a nuevas ideas. Mi trabajo abarca distintas disciplinas, desde la ilustración y el diseño hasta el rigging 3D y el Technical Art.
+          </p>
+          <p class="hero-cta" data-en="Do you have a project in mind? I'd love to hear about it!">
+            ¿Tienes algún proyecto en mente? ¡Me encantará conocerlo!
+          </p>
+          <div class="hero-actions">
+            <a class="hero-button" href="/contact" data-en="Contact me">Contáctame</a>
+            <a class="hero-button" href="#about" data-en="About me">Sobre mí</a>
+          </div>
+        </div>
+        <figure class="hero-art" role="img" aria-label="[PENDIENTE: imagen principal de la portada]">
+          <span>[PENDIENTE: imagen principal de la portada]</span>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="gallery" aria-labelledby="selected-works-title">
+    <div class="section-heading">
+      <h2 id="selected-works-title" data-en="A little of what I do">Un poco de lo que hago</h2>
+      <p class="section-subtitle" data-en="Illustration · 3D modeling · Animation · VTuber">Ilustración · Modelado 3D · Animación · Vtuber</p>
+    </div>
+    <WorkGrid works={selectedWorks} />
+  </section>
+
+  <section class="section about-section" id="about" aria-labelledby="about-title">
+    <div class="about-teaser">
+      <div>
+        <h2 id="about-title" data-en="A little about me">Un poco sobre mí</h2>
+        <p class="lead" data-en="Hi! I'm Norman Griffin. I'm passionate about creating characters and bringing new ideas to life. I enjoy working across different disciplines, combining art, design and technology.">
+          ¡Hola! Soy Norman Griffin. Me apasiona crear personajes y dar vida a nuevas ideas. Disfruto trabajar en distintas disciplinas, combinando arte, diseño y tecnología.
+        </p>
+        <p data-en="Over the years I've had the opportunity to work on different video game projects and collaborate with development teams, working in different art areas, from 3D modeling and rigging to technical art and art direction.">
+          A lo largo de los años he tenido la oportunidad de trabajar en diferentes proyectos de videojuegos y colaborar con equipos de desarrollo, desempeñándome en distintas áreas del arte, desde la creación de modelos 3D y el rigging hasta el arte técnico y la dirección de arte.
+        </p>
+        <ul class="about-tags" aria-label="Intereses creativos">
+          <li data-en="Illustration">Ilustración</li>
+          <li data-en="Design">Diseño</li>
+          <li data-en="Technology">Tecnología</li>
+          <li data-en="Personal projects">Proyectos personales</li>
+        </ul>
+      </div>
+      <aside class="skills-panel" aria-labelledby="skills-title">
+        <p class="eyebrow" id="skills-title" data-en="Skills">Skills</p>
+        <ul class="skills-grid">
+          <li><img src="/skills/blender.svg" alt="" width="32" height="32" /><span>Blender</span></li>
+          <li><img src="/skills/unreal.svg" alt="" width="32" height="32" /><span>Unreal Engine</span></li>
+          <li><img src="/skills/unity.svg" alt="" width="32" height="32" /><span>Unity</span></li>
+          <li><img src="/skills/godot.svg" alt="" width="32" height="32" /><span>Godot</span></li>
+          <li><img src="/skills/clip-studio.png" alt="" width="32" height="32" /><span>Clip Studio</span></li>
+          <li><img src="/skills/krita.svg" alt="" width="32" height="32" /><span>Krita</span></li>
+          <li><img src="/skills/live2d.png" alt="" width="32" height="32" /><span>Live2D</span></li>
+          <li><img src="/skills/zbrush.svg" alt="" width="32" height="32" /><span>ZBrush</span></li>
+          <li><img src="/skills/substance.svg" alt="" width="32" height="32" /><span>Substance Painter</span></li>
+          <li><img src="/skills/affinity.svg" alt="" width="32" height="32" /><span>Affinity</span></li>
+          <li><img src="/skills/vnyan.png" alt="" width="32" height="32" /><span>VNyan</span></li>
+          <li><img src="/skills/vseeface.png" alt="" width="32" height="32" /><span>VSeeFace</span></li>
+        </ul>
+      </aside>
+    </div>
+
+    <section class="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title" data-en="My professional career">Mi trayectoria profesional</h2>
+
+      <div class="experience-table">
+        <div class="experience-table-head" aria-hidden="true">
+          <span data-en="Year">Año</span>
+          <span data-en="Project">Proyecto</span>
+        </div>
+
+        <div class="experience-year-group">
+          <h3 class="experience-year">2025</h3>
+          <div class="experience-projects">
+            <article class="experience-entry">
+              <h4>Iguanabee</h4>
+              <p data-en="Art direction">Dirección de arte</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="experience-year-group">
+          <h3 class="experience-year">2023</h3>
+          <div class="experience-projects">
+            <article class="experience-entry">
+              <h4>L.O.L. Surprise! Roller Dreams Racing</h4>
+              <p data-en="3D Artist">Artista 3D</p>
+            </article>
+            <article class="experience-entry">
+              <h4>Skull Island: Rise of Kong</h4>
+              <p data-en="Rigger">Rigger</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="experience-year-group">
+          <h3 class="experience-year">2022</h3>
+          <div class="experience-projects">
+            <article class="experience-entry">
+              <h4>Little League World Series Baseball</h4>
+              <p data-en="Rigger, 3D artist and technical artist">Rigger, artista 3D y artista técnico</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="experience-year-group">
+          <h3 class="experience-year">2021</h3>
+          <div class="experience-projects">
+            <article class="experience-entry">
+              <h4>NERF Legends</h4>
+              <p data-en="3D Artist">Artista 3D</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="experience-year-group">
+          <h3 class="experience-year">2020</h3>
+          <div class="experience-projects">
+            <article class="experience-entry">
+              <h4>G.I. Joe: Operation Blackout</h4>
+              <p data-en="Rigger and 3D artist">Rigger y artista 3D</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="experience-year-group">
+          <h3 class="experience-year">2017 - 2019</h3>
+          <div class="experience-projects">
+            <article class="experience-entry">
+              <h4 data-en="Freelance 3D Artist">Artista 3D freelance</h4>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+</Base>

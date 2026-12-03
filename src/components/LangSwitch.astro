@@ -1,0 +1,55 @@
+<button
+  type="button"
+  class="lang-switch"
+  id="lang-switch"
+  aria-label="Cambiar idioma / Switch language"
+>
+  <span class="lang-es">ES</span>
+  <span class="lang-sep" aria-hidden="true">/</span>
+  <span class="lang-en">EN</span>
+</button>
+
+<script is:inline>
+  (function () {
+    var KEY = 'lang';
+
+    function apply(lang) {
+      var root = document.documentElement;
+      root.lang = lang;
+      root.setAttribute('data-lang', lang);
+      document.querySelectorAll('[data-en]').forEach(function (el) {
+        if (el.getAttribute('data-es') === null) {
+          el.setAttribute('data-es', el.textContent.trim());
+        }
+        el.textContent = lang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-es');
+      });
+      document.querySelectorAll('[data-en-placeholder]').forEach(function (el) {
+        if (el.getAttribute('data-es-placeholder') === null) {
+          el.setAttribute('data-es-placeholder', el.getAttribute('placeholder') || '');
+        }
+        el.setAttribute('placeholder', lang === 'en' ? el.getAttribute('data-en-placeholder') : el.getAttribute('data-es-placeholder'));
+      });
+    }
+
+    function init() {
+      var saved = null;
+      try { saved = window.localStorage.getItem(KEY); } catch (e) {}
+      apply(saved === 'en' ? 'en' : 'es');
+
+      var btn = document.getElementById('lang-switch');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var next = document.documentElement.lang === 'en' ? 'es' : 'en';
+          try { window.localStorage.setItem(KEY, next); } catch (e) {}
+          apply(next);
+        });
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script>

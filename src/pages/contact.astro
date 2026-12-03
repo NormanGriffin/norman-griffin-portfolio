@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+---
+
+<Base title="Contact" description="Cómo contactar con el artista.">
+  <section class="section contact" aria-labelledby="contacto-title">
+    <h2 id="contacto-title" data-en="Do you have a project in mind?">¿Tienes un proyecto en mente?</h2>
+    <p data-en="Let's make it happen! Tell me your idea, your goals and what you have in mind. I'll be happy to help you turn your vision into something unique.">
+      ¡Hagámoslo realidad! Cuéntame tu idea, tus objetivos y lo que tienes en mente. Estaré encantado de ayudarte a convertir tu visión en algo único.
+    </p>
+    <p class="contact-direct" data-en="Prefer to contact me directly?">¿Prefieres contactarme directamente?</p>
+    <a class="button primary" href="mailto:norman.griffin.artist@gmail.com">norman.griffin.artist@gmail.com</a>
+
+    <div class="contact-socials-block">
+      <p class="contact-socials-title" data-en="You can also find me on">También puedes encontrarme en</p>
+      <SocialLinks names={['X', 'Instagram', 'Discord']} />
+    </div>
+
+    <form class="contact-form" action="mailto:norman.griffin.artist@gmail.com" method="post" enctype="text/plain">
+      <p class="form-title">
+        <span class="form-dot" aria-hidden="true"></span>
+        <span data-en="Contact form">Formulario de contacto</span>
+      </p>
+
+      <div class="form-field">
+        <label class="sr-only" for="contact-name">Nombre</label>
+        <input id="contact-name" name="Nombre" type="text" placeholder="Nombre" data-en-placeholder="Name" required />
+      </div>
+
+      <div class="form-field">
+        <label class="sr-only" for="contact-email">Correo electrónico</label>
+        <input id="contact-email" name="Correo electrónico" type="email" placeholder="Correo electrónico" data-en-placeholder="Email" required />
+      </div>
+
+      <div class="form-field">
+        <label class="sr-only" for="contact-type">Tipo de comisión o consulta</label>
+        <input id="contact-type" name="Tipo de comisión o consulta" type="text" placeholder="Tipo de comisión o consulta" data-en-placeholder="Commission or inquiry type" />
+      </div>
+
+      <div class="form-field">
+        <label class="sr-only" for="contact-message">Mensaje</label>
+        <textarea id="contact-message" name="Mensaje" rows="9" placeholder="Mensaje (incluye tu red social o sitio web)" data-en-placeholder="Message (include your social media or website)" required></textarea>
+      </div>
+
+      <button class="form-submit" type="submit" data-en="Send">Enviar</button>
+    </form>
+  </section>
+</Base>

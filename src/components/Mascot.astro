@@ -1,0 +1,75 @@
+<div class="mascot" id="mascot" role="button" tabindex="0" aria-label="Kuro, la mascota de Norman Griffin">
+  <div class="mascot-look">
+    <div class="mascot-body">
+      <img
+        src="/kuro-neko-cutout.png"
+        width="462"
+        height="462"
+        alt="Kuro, un gato negro con ojos amarillos"
+        loading="eager"
+      />
+    </div>
+  </div>
+  <div class="mascot-pet-zone" aria-hidden="true"></div>
+  <span class="mascot-reaction" data-en="Hehe!" aria-hidden="true">¡Jeje!</span>
+</div>
+
+<script is:inline>
+  (function () {
+    var mascot = document.getElementById('mascot');
+    if (!mascot || mascot.dataset.mascotReady === '1') return;
+    mascot.dataset.mascotReady = '1';
+
+    var petZone = mascot.querySelector('.mascot-pet-zone');
+    var reaction = mascot.querySelector('.mascot-reaction');
+    var raf = null;
+    var laughTimer = null;
+
+    function setLook(clientX, clientY) {
+      var rect = mascot.getBoundingClientRect();
+      var centerX = rect.left + rect.width / 2;
+      var centerY = rect.top + rect.height / 2;
+      var x = Math.max(-1, Math.min(1, (clientX - centerX) / (rect.width * 0.7)));
+      var y = Math.max(-1, Math.min(1, (clientY - centerY) / (rect.height * 0.7)));
+      mascot.style.setProperty('--look-x', x.toFixed(3));
+      mascot.style.setProperty('--look-y', y.toFixed(3));
+    }
+
+    window.addEventListener('pointermove', function (event) {
+      if (raf) return;
+      raf = window.requestAnimationFrame(function () {
+        setLook(event.clientX, event.clientY);
+        raf = null;
+      });
+    }, { passive: true });
+
+    function laugh() {
+      mascot.classList.remove('is-laughing');
+      void mascot.offsetWidth;
+      mascot.classList.add('is-laughing');
+      if (reaction) reaction.classList.add('is-visible');
+      window.clearTimeout(laughTimer);
+      laughTimer = window.setTimeout(function () {
+        mascot.classList.remove('is-laughing');
+        if (reaction) reaction.classList.remove('is-visible');
+      }, 900);
+    }
+
+    mascot.addEventListener('click', laugh);
+    mascot.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        laugh();
+      }
+    });
+
+    if (petZone) {
+      petZone.addEventListener('pointerenter', function () {
+        mascot.classList.add('is-petted');
+      });
+      petZone.addEventListener('pointerleave', function () {
+        mascot.classList.remove('is-petted');
+      });
+    }
+  })();
+</script>

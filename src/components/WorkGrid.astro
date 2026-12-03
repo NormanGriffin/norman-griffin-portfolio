@@ -1,0 +1,286 @@
+---
+import type { Work } from '../data/works';
+
+interface Props {
+  works: Work[];
+}
+
+const { works } = Astro.props;
+---
+
+<div class="work-grid">
+  {works.map((work, index) => {
+    const cover = work.media[0];
+    return (
+      <button class="work-item" type="button" data-project={index} aria-label={`Abrir ${work.title}`}>
+        <span class="work-cover">
+          {cover.type === 'video' ? (
+            <video src={cover.src} muted playsinline preload="metadata" aria-hidden="true"></video>
+          ) : (
+            <img src={cover.src} alt={cover.alt ?? work.title} loading="lazy" />
+          )}
+        </span>
+        <span class="work-name">{work.title}</span>
+      </button>
+    );
+  })}
+</div>
+
+<dialog class="work-lightbox" id="work-dialog" aria-label="Visor de proyecto">
+  <div class="lightbox-top">
+    <p class="lightbox-title" id="work-dialog-title"></p>
+    <p class="lightbox-counter" id="work-counter"></p>
+    <button class="lightbox-close" type="button" aria-label="Cerrar">×</button>
+  </div>
+
+  <div class="lightbox-stage" id="lightbox-stage">
+    <button class="lightbox-nav lightbox-prev" type="button" aria-label="Anterior">‹</button>
+    <div class="lightbox-media" id="work-media"></div>
+    <button class="lightbox-nav lightbox-next" type="button" aria-label="Siguiente">›</button>
+  </div>
+
+  <div class="lightbox-controls" id="lightbox-controls">
+    <button type="button" data-zoom="out" aria-label="Alejar">−</button>
+    <span id="zoom-label">100%</span>
+    <button type="button" data-zoom="in" aria-label="Acercar">+</button>
+    <button type="button" data-zoom="reset" aria-label="Restablecer zoom">1:1</button>
+  </div>
+
+  <div class="lightbox-thumbs" id="work-thumbs" aria-label="Contenido del proyecto"></div>
+</dialog>
+
+<script type="application/json" id="works-data" set:html={JSON.stringify(works)}></script>
+
+<script is:inline>
+  (function () {
+    var dialog = document.getElementById('work-dialog');
+    var dataEl = document.getElementById('works-data');
+    if (!dialog || !dataEl || dialog.dataset.dialogReady === '1') return;
+    dialog.dataset.dialogReady = '1';
+
+    var works = JSON.parse(dataEl.textContent || '[]');
+    var title = dialog.querySelector('#work-dialog-title');
+    var counter = dialog.querySelector('#work-counter');
+    var stage = dialog.querySelector('#lightbox-stage');
+    var mediaBox = dialog.querySelector('#work-media');
+    var thumbsBox = dialog.querySelector('#work-thumbs');
+    var controls = dialog.querySelector('#lightbox-controls');
+    var zoomLabel = dialog.querySelector('#zoom-label');
+    var close = dialog.querySelector('.lightbox-close');
+    var prev = dialog.querySelector('.lightbox-prev');
+    var next = dialog.querySelector('.lightbox-next');
+
+    var projectIndex = 0;
+    var mediaIndex = 0;
+    var scale = 1;
+    var tx = 0;
+    var ty = 0;
+    var currentImg = null;
+    var dragging = false;
+    var dragStartX = 0;
+    var dragStartY = 0;
+    var dragStartTx = 0;
+    var dragStartTy = 0;
+
+    function currentMedia() {
+      var project = works[projectIndex];
+      return project ? project.media[mediaIndex] : null;
+    }
+
+    function applyZoom() {
+      if (!currentImg) return;
+      currentImg.style.transform = 'translate(' + tx + 'px, ' + ty + 'px) scale(' + scale + ')';
+      zoomLabel.textContent = Math.round(scale * 100) + '%';
+    }
+
+    function resetZoom() {
+      scale = 1;
+      tx = 0;
+      ty = 0;
+      applyZoom();
+    }
+
+    function setZoom(value) {
+      if (!currentImg) return;
+      scale = Math.min(6, Math.max(1, value));
+      if (scale === 1) {
+        tx = 0;
+        ty = 0;
+      }
+      applyZoom();
+    }
+
+    function renderThumbs(project) {
+      thumbsBox.innerHTML = '';
+      thumbsBox.hidden = project.media.length <= 1;
+      project.media.forEach(function (media, index) {
+        var thumb = document.createElement('button');
+        thumb.type = 'button';
+        thumb.className = 'lightbox-thumb' + (index === mediaIndex ? ' is-active' : '');
+        thumb.setAttribute('aria-label', 'Ver contenido ' + (index + 1));
+        if (media.type === 'image') {
+          var img = document.createElement('img');
+          img.src = media.src;
+          img.alt = '';
+          thumb.appendChild(img);
+        } else {
+          var play = document.createElement('span');
+          play.className = 'lightbox-thumb-play';
+          play.textContent = '▶';
+          thumb.appendChild(play);
+        }
+        thumb.addEventListener('click', function () {
+          mediaIndex = index;
+          render();
+          thumb.blur();
+        });
+        thumbsBox.appendChild(thumb);
+      });
+    }
+
+    function render() {
+      var project = works[projectIndex];
+      var media = currentMedia();
+      if (!project || !media) return;
+
+      resetZoom();
+      currentImg = null;
+      mediaBox.innerHTML = '';
+
+      if (media.type === 'video') {
+        var video = document.createElement('video');
+        video.src = media.src;
+        video.controls = true;
+        video.autoplay = true;
+        video.playsInline = true;
+        mediaBox.appendChild(video);
+        controls.hidden = true;
+      } else {
+        var img = document.createElement('img');
+        img.src = media.src;
+        img.alt = media.alt || project.title;
+        img.draggable = false;
+        mediaBox.appendChild(img);
+        currentImg = img;
+        controls.hidden = false;
+        applyZoom();
+      }
+
+      title.textContent = project.title;
+      counter.textContent = project.media.length > 1 ? mediaIndex + 1 + ' / ' + project.media.length : '';
+      var multiple = project.media.length > 1;
+      prev.hidden = !multiple;
+      next.hidden = !multiple;
+      renderThumbs(project);
+    }
+
+    function step(delta) {
+      var project = works[projectIndex];
+      if (!project) return;
+      mediaIndex = (mediaIndex + delta + project.media.length) % project.media.length;
+      render();
+    }
+
+    function open(index) {
+      projectIndex = index;
+      mediaIndex = 0;
+      render();
+      document.documentElement.style.overflow = 'hidden';
+      if (typeof dialog.showModal === 'function') {
+        dialog.showModal();
+      } else {
+        dialog.setAttribute('open', '');
+      }
+    }
+
+    document.querySelectorAll('.work-item').forEach(function (item) {
+      item.addEventListener('click', function () {
+        open(parseInt(item.getAttribute('data-project') || '0', 10));
+      });
+    });
+
+    prev.addEventListener('click', function (event) {
+      step(-1);
+      if (event.detail > 0) prev.blur();
+    });
+    next.addEventListener('click', function (event) {
+      step(1);
+      if (event.detail > 0) next.blur();
+    });
+
+    close.addEventListener('click', function () {
+      dialog.close();
+    });
+
+    dialog.addEventListener('click', function (event) {
+      if (event.target === dialog) dialog.close();
+    });
+
+    dialog.addEventListener('close', function () {
+      mediaBox.innerHTML = '';
+      currentImg = null;
+      resetZoom();
+      document.documentElement.style.overflow = '';
+    });
+
+    controls.addEventListener('click', function (event) {
+      var target = event.target.closest('[data-zoom]');
+      if (!target) return;
+      var action = target.getAttribute('data-zoom');
+      if (action === 'in') setZoom(scale * 1.5);
+      if (action === 'out') setZoom(scale / 1.5);
+      if (action === 'reset') resetZoom();
+    });
+
+    stage.addEventListener('wheel', function (event) {
+      if (!currentImg) return;
+      event.preventDefault();
+      setZoom(scale * (event.deltaY < 0 ? 1.15 : 0.87));
+    }, { passive: false });
+
+    mediaBox.addEventListener('dblclick', function () {
+      if (!currentImg) return;
+      setZoom(scale > 1 ? 1 : 2.5);
+    });
+
+    mediaBox.addEventListener('pointerdown', function (event) {
+      if (!currentImg) return;
+      event.preventDefault();
+      if (scale <= 1) return;
+      dragging = true;
+      dragStartX = event.clientX;
+      dragStartY = event.clientY;
+      dragStartTx = tx;
+      dragStartTy = ty;
+      currentImg.classList.add('is-dragging');
+      mediaBox.setPointerCapture(event.pointerId);
+    });
+
+    mediaBox.addEventListener('pointermove', function (event) {
+      if (!dragging) return;
+      tx = dragStartTx + (event.clientX - dragStartX);
+      ty = dragStartTy + (event.clientY - dragStartY);
+      applyZoom();
+    });
+
+    function endDrag(event) {
+      if (!dragging) return;
+      dragging = false;
+      if (currentImg) currentImg.classList.remove('is-dragging');
+      if (mediaBox.hasPointerCapture && mediaBox.hasPointerCapture(event.pointerId)) {
+        mediaBox.releasePointerCapture(event.pointerId);
+      }
+    }
+    mediaBox.addEventListener('pointerup', endDrag);
+    mediaBox.addEventListener('pointercancel', endDrag);
+
+    document.addEventListener('keydown', function (event) {
+      if (!dialog.open) return;
+      if (event.key === 'ArrowLeft') step(-1);
+      if (event.key === 'ArrowRight') step(1);
+      if (event.key === '+' || event.key === '=') setZoom(scale * 1.4);
+      if (event.key === '-') setZoom(scale / 1.4);
+      if (event.key === '0') resetZoom();
+    });
+  })();
+</script>
