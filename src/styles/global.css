@@ -315,6 +315,25 @@ h3 { margin: 0 0 0.75rem; font-size: 1.15rem; }
 .experience-entry h4 { margin: 0 0 0.15rem; font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: normal; line-height: 1.35; }
 .experience-entry p { margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
 
+/* Experiencia: cada año entra en orden; el número llega desde la izquierda */
+.js .experience-year-group {
+  opacity: 0;
+  transform: translateY(0.6rem);
+  transition:
+    opacity 420ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 420ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.js .experience-year-group.is-visible { opacity: 1; transform: none; }
+.js .experience-year {
+  opacity: 0;
+  transform: translateX(-1.5rem);
+  transition:
+    opacity 460ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 460ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: 70ms;
+}
+.js .experience-year-group.is-visible .experience-year { opacity: 1; transform: none; }
+
 .pricing-section { padding-top: clamp(2rem, 4vw, 3rem); padding-bottom: clamp(2rem, 4vw, 3rem); }
 .pricing-section .section-heading { margin-bottom: 1.5rem; }
 .pricing-section .section-heading p:not(.eyebrow) { font-size: 0.95rem; line-height: 1.5; }

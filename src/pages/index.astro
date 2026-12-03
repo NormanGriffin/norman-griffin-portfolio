@@ -91,8 +91,8 @@ const skills = [
       </aside>
     </div>
 
-    <section class="experience" aria-labelledby="experience-title" data-reveal>
-      <h2 id="experience-title" data-en="My professional career">Mi trayectoria profesional</h2>
+    <section class="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title" data-en="Experience" data-reveal>Experiencia</h2>
 
       <div class="experience-table">
         <div class="experience-table-head" aria-hidden="true">
@@ -165,4 +165,54 @@ const skills = [
       </div>
     </section>
   </section>
+
+  <script is:inline>
+    (function () {
+      var groups = Array.prototype.slice.call(document.querySelectorAll('.experience-year-group'));
+      if (!groups.length) return;
+
+      var queue = [];
+      var busy = false;
+
+      function sortQueue() {
+        queue.sort(function (a, b) {
+          return a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+        });
+      }
+
+      function drain() {
+        if (busy || !queue.length) return;
+        var group = queue.shift();
+        busy = true;
+        group.classList.add('is-visible');
+        window.setTimeout(function () {
+          busy = false;
+          drain();
+        }, 150);
+      }
+
+      function enqueue(group) {
+        if (group.dataset.yearQueued === '1') return;
+        group.dataset.yearQueued = '1';
+        queue.push(group);
+        sortQueue();
+        drain();
+      }
+
+      if (!('IntersectionObserver' in window)) {
+        groups.forEach(function (group) { group.classList.add('is-visible'); });
+        return;
+      }
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          enqueue(entry.target);
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -24px 0px' });
+
+      groups.forEach(function (group) { observer.observe(group); });
+    })();
+  </script>
 </Base>
