@@ -174,15 +174,6 @@ const considerations = [
         var row = queue.shift();
         busy = true;
         row.classList.add('is-visible');
-        var price = row.querySelector('.price-value');
-
-        window.setTimeout(function () {
-          if (!price) return;
-          price.classList.add('is-dropping');
-          window.setTimeout(function () {
-            price.classList.remove('is-dropping');
-          }, 500);
-        }, 120);
 
         window.setTimeout(function () {
           busy = false;
