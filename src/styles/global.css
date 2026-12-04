@@ -35,7 +35,7 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
 .js .price-row { opacity: 0; }
 .js .price-row.is-visible {
   opacity: 1;
-  transition: opacity 320ms ease;
+  transition: opacity 140ms ease;
 }
 
 /* Precio y entrega: la entrega entra desde la derecha; el precio solo hace fade */
@@ -46,7 +46,7 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
 .js .price-row.is-visible .time-col { transform: none; }
 .js .price-table thead tr {
   opacity: 0;
-  transition: opacity 320ms ease;
+  transition: opacity 140ms ease;
 }
 .js .price-table thead tr.is-visible { opacity: 1; }
 
