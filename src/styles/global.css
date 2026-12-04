@@ -31,23 +31,23 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
 .js [data-reveal="image"] { transform: translateY(1.35rem) scale(0.96); }
 .js [data-reveal].is-visible { opacity: 1; transform: none; }
 
-/* Filas de precios: el contenido hace fade; la línea no, para que se vea crecer */
+/* Filas de precios: el contenido entra desde arriba; la línea no, para que se vea crecer */
 .js .price-row td {
   opacity: 0;
+  transform: translateY(-0.5rem);
   transition:
     opacity 320ms ease,
     transform 480ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }
-.js .price-row.is-visible td { opacity: 1; }
-
-/* Precio y entrega: la entrega entra desde la derecha; el precio solo hace fade */
-.js .price-row .time-col { transform: translateX(0.75rem); }
-.js .price-row.is-visible .time-col { transform: none; }
-.js .price-table thead th { opacity: 0; }
-.js .price-table thead tr.is-visible th {
-  opacity: 1;
-  transition: opacity 320ms ease;
+.js .price-row.is-visible td { opacity: 1; transform: none; }
+.js .price-table thead th {
+  opacity: 0;
+  transform: translateY(-0.5rem);
+  transition:
+    opacity 320ms ease,
+    transform 480ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }
+.js .price-table thead tr.is-visible th { opacity: 1; transform: none; }
 
 /* Líneas horizontales: nacen desde el centro escalando en horizontal.
    Solo se activa si el navegador posiciona bien un <tr> relativo. */
@@ -64,26 +64,26 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
   background: var(--line);
   transform: scaleX(0);
   transform-origin: center;
-  transition: transform 650ms cubic-bezier(0.65, 0, 0.35, 1);
+  transition: transform 500ms cubic-bezier(0.65, 0, 0.35, 1);
 }
 .row-lines .price-table tr.is-visible::after { transform: scaleX(1); }
 .row-lines .price-table tbody tr:last-child::after { display: none; }
 
-/* Títulos de grupo y notas: entran en la misma cola, en orden */
+/* Títulos de grupo y notas: entran en la misma cola, en orden, desde arriba */
 .js .price-service > h3 {
   opacity: 0;
-  transform: translateX(-0.9rem);
+  transform: translateY(-0.9rem);
   transition:
     opacity 500ms cubic-bezier(0.22, 0.61, 0.36, 1),
     transform 500ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 .js .price-service > h3.is-visible { opacity: 1; transform: none; }
 
-/* Cabecera de Precios: título y descripción entran desde la izquierda, en orden */
+/* Cabecera de Precios: título y descripción entran desde arriba, en orden */
 .js .pricing-section .section-heading > h2,
 .js .pricing-section .section-heading > p {
   opacity: 0;
-  transform: translateX(-0.9rem);
+  transform: translateY(-0.9rem);
   transition:
     opacity 500ms cubic-bezier(0.22, 0.61, 0.36, 1),
     transform 500ms cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -92,14 +92,20 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
 .js .pricing-section .section-heading > p.is-visible { opacity: 1; transform: none; }
 .js .price-considerations li {
   opacity: 0;
-  transition: opacity 420ms ease;
+  transform: translateY(-0.35rem);
+  transition:
+    opacity 420ms ease,
+    transform 420ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }
-.js .price-considerations li.is-visible { opacity: 1; }
+.js .price-considerations li.is-visible { opacity: 1; transform: none; }
 .js .price-extra {
   opacity: 0;
-  transition: opacity 420ms ease;
+  transform: translateY(-0.35rem);
+  transition:
+    opacity 420ms ease,
+    transform 420ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }
-.js .price-extra.is-visible { opacity: 1; }
+.js .price-extra.is-visible { opacity: 1; transform: none; }
 
 .js .socials .social {
   opacity: 0;
@@ -395,8 +401,8 @@ h3 { margin: 0 0 0.75rem; font-size: 1.15rem; }
 .price-table-wrap {
   overflow-x: auto;
   overflow-y: hidden;
-  padding-right: 1rem;
-  margin-right: -1rem;
+  padding: 0.6rem 1rem 0.4rem 0;
+  margin: -0.6rem -1rem -0.4rem 0;
 }
 .price-table { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: left; }
 .price-table th { padding: 0 0 0.4rem; border-bottom: 1px solid var(--line); color: var(--secondary); font-family: "Nunito", ui-sans-serif, system-ui, sans-serif; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
