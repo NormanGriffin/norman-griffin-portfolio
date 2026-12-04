@@ -31,24 +31,23 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
 .js [data-reveal="image"] { transform: translateY(1.35rem) scale(0.96); }
 .js [data-reveal].is-visible { opacity: 1; transform: none; }
 
-/* Filas de precios: aparecen una a una con un fade completo por fila */
-.js .price-row { opacity: 0; }
-.js .price-row.is-visible {
-  opacity: 1;
-  transition: opacity 140ms ease;
+/* Filas de precios: el contenido hace fade; la línea no, para que se vea crecer */
+.js .price-row td {
+  opacity: 0;
+  transition:
+    opacity 320ms ease,
+    transform 480ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }
+.js .price-row.is-visible td { opacity: 1; }
 
 /* Precio y entrega: la entrega entra desde la derecha; el precio solo hace fade */
-.js .price-row .time-col {
-  transform: translateX(0.75rem);
-  transition: transform 480ms cubic-bezier(0.22, 0.61, 0.36, 1);
-}
+.js .price-row .time-col { transform: translateX(0.75rem); }
 .js .price-row.is-visible .time-col { transform: none; }
-.js .price-table thead tr {
-  opacity: 0;
-  transition: opacity 140ms ease;
+.js .price-table thead th { opacity: 0; }
+.js .price-table thead tr.is-visible th {
+  opacity: 1;
+  transition: opacity 320ms ease;
 }
-.js .price-table thead tr.is-visible { opacity: 1; }
 
 /* Líneas horizontales: nacen desde el centro escalando en horizontal.
    Solo se activa si el navegador posiciona bien un <tr> relativo. */
