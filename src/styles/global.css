@@ -38,14 +38,17 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
   transition: opacity 420ms ease;
 }
 
-/* Precio y entrega entran desde la derecha; el título del servicio, desde la izquierda */
-.js .price-row .price-col,
+/* Precio y entrega: la entrega entra desde la derecha; el precio solo hace fade */
 .js .price-row .time-col {
   transform: translateX(0.75rem);
   transition: transform 480ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }
-.js .price-row.is-visible .price-col,
 .js .price-row.is-visible .time-col { transform: none; }
+.js .price-table thead tr {
+  opacity: 0;
+  transition: opacity 420ms ease;
+}
+.js .price-table thead tr.is-visible { opacity: 1; }
 
 /* Títulos de grupo y notas: entran en la misma cola, en orden */
 .js .price-service > h3 {
@@ -73,6 +76,11 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
   transition: opacity 420ms ease;
 }
 .js .price-considerations li.is-visible { opacity: 1; }
+.js .price-extra {
+  opacity: 0;
+  transition: opacity 420ms ease;
+}
+.js .price-extra.is-visible { opacity: 1; }
 
 .js .socials .social {
   opacity: 0;
