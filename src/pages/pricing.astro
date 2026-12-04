@@ -178,6 +178,9 @@ const considerations = [
         document.body.removeChild(probeTable);
       } catch (e) {}
 
+      // La cola se dispara una sola vez en cuanto la sección asoma en pantalla
+      // (es lo primero de la página, así que arranca al abrir): desde ahí los
+      // elementos aparecen en orden hasta el último, sin esperar más scroll.
       var items = Array.prototype.slice.call(
         document.querySelectorAll('.pricing-section .section-heading > h2, .pricing-section .section-heading > p, .price-service > h3, .price-table thead tr, .price-row, .price-extra, .price-considerations li')
       );
@@ -185,16 +188,10 @@ const considerations = [
 
       var queue = [];
       var busy = false;
-      var ready = false;
-
-      function sortQueue() {
-        queue.sort(function (a, b) {
-          return a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
-        });
-      }
+      var started = false;
 
       function drain() {
-        if (!ready || busy || !queue.length) return;
+        if (busy || !queue.length) return;
         var item = queue.shift();
         busy = true;
         item.classList.add('is-visible');
@@ -205,11 +202,10 @@ const considerations = [
         }, 170);
       }
 
-      function enqueue(item) {
-        if (item.dataset.priceQueued === '1') return;
-        item.dataset.priceQueued = '1';
-        queue.push(item);
-        sortQueue();
+      function play() {
+        if (started) return;
+        started = true;
+        queue = items.slice();
         drain();
       }
 
@@ -218,20 +214,14 @@ const considerations = [
         return;
       }
 
+      var section = document.querySelector('.pricing-section');
       var observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          window.setTimeout(function () { enqueue(entry.target); }, 160);
-          observer.unobserve(entry.target);
-        });
-      }, { threshold: 0.35, rootMargin: '0px 0px -20px 0px' });
+        if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+        observer.disconnect();
+        window.setTimeout(play, 200);
+      }, { threshold: 0, rootMargin: '0px 0px -10px 0px' });
 
-      items.forEach(function (item) { observer.observe(item); });
-
-      window.setTimeout(function () {
-        ready = true;
-        drain();
-      }, 320);
+      observer.observe(section);
     })();
   </script>
 </Base>
