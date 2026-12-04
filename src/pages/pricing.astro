@@ -156,6 +156,28 @@ const considerations = [
 
   <script is:inline>
     (function () {
+      // Las líneas animadas usan <tr> con position: relative. Si el navegador
+      // no lo soporta, se conservan los bordes estáticos de la tabla.
+      try {
+        var probeTable = document.createElement('table');
+        var probeBody = document.createElement('tbody');
+        var probeRow = document.createElement('tr');
+        var probeCell = document.createElement('td');
+        var probe = document.createElement('span');
+        probeTable.style.cssText = 'position:absolute;left:-9999px;top:0;width:120px;height:20px;';
+        probeRow.style.position = 'relative';
+        probe.style.cssText = 'position:absolute;left:0;top:0;width:1px;height:1px;';
+        probeCell.appendChild(probe);
+        probeRow.appendChild(probeCell);
+        probeBody.appendChild(probeRow);
+        probeTable.appendChild(probeBody);
+        document.body.appendChild(probeTable);
+        if (probe.offsetParent === probeRow) {
+          document.documentElement.classList.add('row-lines');
+        }
+        document.body.removeChild(probeTable);
+      } catch (e) {}
+
       var items = Array.prototype.slice.call(
         document.querySelectorAll('.pricing-section .section-heading > h2, .pricing-section .section-heading > p, .price-service > h3, .price-table thead tr, .price-row, .price-extra, .price-considerations li')
       );
